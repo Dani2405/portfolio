@@ -1,0 +1,33 @@
+/* Skills page, one list below the other */
+
+.skills {
+  min-height: 100vh;
+}
+
+.skills hr {
+  margin: 100px auto;
+}
+
+.skills :global(.skillList) {
+  flex-direction: column;
+  width: 100%;
+}
+
+.skills :global(.skillListCategory) {
+  width: auto;
+  margin-bottom: 25px;
+}
+
+.skills :global(#skillListLanguages .skillListItem) {
+  width: 100%;
+}
+
+@media only screen and (max-width: 950px) {
+  .skills :global(.skillSectionTitle) {
+    font-size: 28px;
+  }
+
+  .skills :global(.skillListCategory h4) {
+    font-size: 26px;
+  }
+}

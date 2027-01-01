@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta name="description" content="Draw a room, place the base and watch a robot vacuum trained with reinforcement learning clean it. By Daniel Fischer.">
+  <meta content="#141718" name="theme-color">
+
+  <title>Robot Vacuum - Daniel Fischer</title>
+  <link rel="icon" type="image/png" href="../../src/images/favicon.png"/>
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Round" rel="stylesheet">
+  <!-- CSS -->
+  <link href="../../src/styles/index.css" rel="stylesheet">
+  <link href="../../src/styles/projects.css" rel="stylesheet">
+  <link href="./style.css" rel="stylesheet">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7NBZDGBCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V7NBZDGBCC');
+  </script>
+</head>
+<body>
+  <div id="navComponent"></div>
+
+  <header class="projectHeader" id="home">
+    <h1>Robot Vacuum</h1>
+    <p>Draw a room, place the base and press start. The robot has never seen your room, it only knows what its sensors pick up on the way.</p>
+  </header>
+
+  <main>
+    <div id="simulator">
+      <canvas id="roomCanvas" width="800" height="800" role="img" aria-label="Map of the room with the robot vacuum"></canvas>
+
+      <div id="controls">
+        <div class="controlGroup">
+          <label for="roomSelect">Room</label>
+          <select id="roomSelect"></select>
+        </div>
+
+        <fieldset class="controlGroup">
+          <legend>Draw</legend>
+          <div class="options">
+            <label><input type="radio" name="tool" value="wall" checked><span>Wall</span></label>
+            <label><input type="radio" name="tool" value="floor"><span>Floor</span></label>
+            <label><input type="radio" name="tool" value="base"><span>Base</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="controlGroup">
+          <legend>Who drives?</legend>
+          <div class="options">
+            <label><input type="radio" name="driver" value="both" checked><span>AI + pathfinding</span></label>
+            <label><input type="radio" name="driver" value="ai"><span>AI only</span></label>
+            <label><input type="radio" name="driver" value="random"><span>Random</span></label>
+          </div>
+        </fieldset>
+
+        <div class="controlGroup">
+          <label for="modelSelect">AI training</label>
+          <select id="modelSelect"></select>
+        </div>
+
+        <fieldset class="controlGroup">
+          <legend>Speed</legend>
+          <div class="options">
+            <label><input type="radio" name="speed" value="1"><span>Slow</span></label>
+            <label><input type="radio" name="speed" value="5" checked><span>Normal</span></label>
+            <label><input type="radio" name="speed" value="30"><span>Fast</span></label>
+          </div>
+        </fieldset>
+
+        <div id="buttons">
+          <button id="startButton" class="btn" type="button">Start</button>
+          <button id="resetButton" class="btn" type="button">Reset</button>
+        </div>
+
+        <dl id="stats">
+          <div><dt>Cleaned</dt><dd id="coverage">0%</dd></div>
+          <div><dt>Battery</dt><dd id="battery">100%</dd></div>
+        </dl>
+        <p id="status" role="status"></p>
+
+        <div id="results" hidden>
+          <h2>Results in this room</h2>
+          <ul id="resultList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="explanation">
+      <h2>How it works</h2>
+      <p>The main project is written in Python, this page is its JavaScript adaptation. It uses the same trained network and the same rules, so the robot makes the same moves as in the original.</p>
+      <p>I trained the small neural network with reinforcement learning (DQN, PyTorch) in 11 rooms. It gets 16 inputs, such as the distance to walls and dirt, and picks one of five moves. You can choose between versions with different amounts of training, where one episode is one attempt to clean a room.</p>
+      <p>The network has no memory, so it can't plan. When it gets stuck, pathfinding brings the robot to the nearest missed spot. It also takes the robot home when everything it knows is clean or the battery gets low. Try "AI only" to see the difference.</p>
+    </div>
+  </main>
+
+  <div id="footerComponent"></div>
+</body>
+<!-- JavaScript -->
+<script src="../../src/scripts/main.js"></script>
+<script src="../../src/scripts/components.js"></script>
+<script src="./sim.js"></script>
+<script src="./vacuum.js"></script>
+</html>

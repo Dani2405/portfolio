@@ -1,0 +1,297 @@
+#home {
+  height: auto;
+  padding: 110px 20px 30px;
+}
+
+#home p {
+  max-width: 600px;
+  margin: 20px 0 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 15px 60px;
+}
+
+#bench {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+}
+
+.benchColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: 36%;
+  max-width: 260px;
+}
+
+.benchColumn h2 {
+  margin: 0;
+  text-align: center;
+}
+
+/* Parts */
+.part {
+  position: relative;
+  padding: 15px 10px;
+  text-align: center;
+  background: var(--primary);
+  border: 5px solid var(--accent);
+  border-radius: 15px;
+}
+
+.part h3 {
+  margin: 5px 0;
+  font-size: 1em;
+}
+
+.part p {
+  margin: 0;
+  font-size: .85em;
+}
+
+.partIcon {
+  width: 90px;
+  max-width: 80%;
+  overflow: visible;
+}
+
+.partIcon .shape {
+  fill: var(--primary-color);
+}
+
+.partIcon .hole {
+  fill: var(--primary);
+}
+
+.partIcon .outline, .partIcon .lines, .partIcon .filament, .note path {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.partIcon .outline {
+  fill: #313b3d;
+}
+
+.partIcon .lines {
+  stroke-width: 2.5;
+}
+
+#batteryFill, #phoneFill {
+  fill: #72FF5D;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+#sun {
+  fill: #ffd34d;
+  opacity: calc(.15 + .85 * var(--sunlight, 1));
+}
+
+#fanPower, #sunPower {
+  display: block;
+  width: 75%;
+  height: 32px;
+  margin: 5px auto 0;
+  accent-color: #41c988;
+  cursor: pointer;
+}
+
+/* Ports and cables */
+.port {
+  position: absolute;
+  top: calc(50% - 24px);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+}
+
+.source .port {
+  right: -29px;
+}
+
+.port[data-device="battery"] {
+  right: auto;
+  left: -29px;
+}
+
+.port[data-device="battery"]::after {
+  border-color: #5DBEFF;
+}
+
+.device .port {
+  left: -29px;
+}
+
+.port::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  box-sizing: border-box;
+  background: var(--primary);
+  border: 5px solid var(--primary-color);
+  border-radius: 50%;
+}
+
+.port:hover::after, .port[aria-pressed="true"]::after {
+  border-color: #72FF5D;
+}
+
+.port[aria-pressed="true"]::after {
+  box-shadow: 0 0 0 6px rgba(114, 255, 93, .25);
+}
+
+.port:focus-visible, #sunPower:focus-visible, #fanPower:focus-visible, #resetButton:focus-visible {
+  outline: 3px solid #5DBEFF;
+  border-radius: 12px;
+}
+
+body.dragging, body.dragging .port {
+  cursor: grabbing;
+}
+
+#cables {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#cables path {
+  fill: none;
+  stroke: #56616b;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+#cables .flow {
+  stroke: #72FF5D;
+  stroke-width: 3;
+  stroke-dasharray: 4 16;
+  animation: flow .6s linear infinite;
+}
+
+/* Running devices */
+.glow {
+  fill: #ffd34d;
+  opacity: 0;
+}
+
+.bulbGlass {
+  fill: #313b3d;
+  stroke: var(--primary-color);
+  stroke-width: 4;
+}
+
+.on .glow {
+  opacity: calc(.28 * var(--bulbLight, 1));
+}
+
+.on .bulbGlass {
+  fill: #ffe38a;
+  fill-opacity: calc(.2 + .8 * var(--bulbLight, 1));
+}
+
+.on .filament {
+  stroke: #ff9d00;
+}
+
+.partIcon .fanPanel {
+  fill: #0b0d0e;
+}
+
+/* Light haze of the fast blades, wires.js sets the opacity from the speed of the fan */
+.motionBlur {
+  fill: #c6d3d7;
+  opacity: 0;
+}
+
+.blades {
+  transform-origin: 50px 42px;
+}
+
+.speaker {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.on .speaker {
+  animation: thump .4s ease-in-out infinite alternate;
+}
+
+.note {
+  fill: #72FF5D;
+  opacity: 0;
+}
+
+.partIcon .note path {
+  stroke: #72FF5D;
+}
+
+.on .note {
+  opacity: 1;
+  animation: thump .8s ease-in-out infinite alternate;
+  transform-box: fill-box;
+}
+
+.part.on {
+  border-color: #31564a;
+}
+
+#status {
+  min-height: 3em;
+  max-width: 600px;
+  margin: 35px 0 15px;
+  text-align: center;
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes thump {
+  to { transform: scale(1.15); }
+}
+
+/*----------------------------------------------------------------------------------------------------
+ * Mobile
+----------------------------------------------------------------------------------------------------*/
+@media only screen and (max-width: 580px) {
+  .benchColumn h2 {
+    font-size: 1.2em;
+  }
+
+  .part h3 {
+    letter-spacing: 0;
+  }
+
+  .partIcon {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bench * {
+    animation: none !important;
+  }
+}

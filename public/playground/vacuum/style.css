@@ -1,0 +1,163 @@
+#home {
+  height: auto;
+  padding: 110px 20px 30px;
+}
+
+#home p {
+  max-width: 650px;
+  margin: 20px 0 0;
+}
+
+main {
+  padding: 30px 15px 60px;
+}
+
+#simulator {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+#roomCanvas {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 640px;
+  box-sizing: border-box;
+  border: 5px solid var(--accent);
+  border-radius: 15px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 340px;
+}
+
+.controlGroup {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.controlGroup legend, .controlGroup > label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: bold;
+}
+
+#roomSelect, #modelSelect {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  color: var(--link-color-hover);
+  background: #313b3d;
+  border: none;
+  border-radius: 10px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.options span {
+  display: block;
+  padding: 10px 14px;
+  font-size: .85em;
+  background: #313b3d;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.options input:checked + span {
+  color: var(--link-color-hover);
+  border-color: #41c988;
+}
+
+.options input:focus-visible + span, #roomSelect:focus-visible, #modelSelect:focus-visible, .btn:focus-visible {
+  outline: 3px solid #5DBEFF;
+}
+
+#buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+#stats {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+}
+
+#stats dd {
+  margin: 0;
+  font-size: 1.8em;
+  color: var(--link-color-hover);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#status {
+  min-height: 3.6em;
+  margin: 0;
+}
+
+#results h2 {
+  margin: 0 0 10px;
+  font-size: 1em;
+}
+
+#results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#results li {
+  margin-bottom: 5px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#explanation {
+  max-width: 800px;
+  margin: 40px auto 0;
+}
+
+/*----------------------------------------------------------------------------------------------------
+ * Mobile
+----------------------------------------------------------------------------------------------------*/
+@media only screen and (max-width: 850px) {
+  #simulator {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  #roomCanvas {
+    flex: none;
+    width: 100%;
+  }
+
+  #controls {
+    width: 100%;
+    max-width: 640px;
+  }
+}

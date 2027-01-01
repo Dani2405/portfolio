@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta name="description" content="An interactive workbench by Daniel Fischer: plug cables into a battery, wall socket or solar panel and see what happens.">
+  <meta content="#141718" name="theme-color">
+
+  <title>Wires - Daniel Fischer</title>
+  <link rel="icon" type="image/png" href="../../src/images/favicon.png"/>
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Round" rel="stylesheet">
+  <!-- CSS -->
+  <link href="../../src/styles/index.css" rel="stylesheet">
+  <link href="../../src/styles/projects.css" rel="stylesheet">
+  <link href="./style.css" rel="stylesheet">
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7NBZDGBCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-V7NBZDGBCC');
+  </script>
+</head>
+<body>
+  <div id="navComponent"></div>
+
+  <header class="projectHeader" id="home">
+    <h1>Wires</h1>
+    <p>Drag a cable from a power source to a device, or tap one and then the other. The blue port charges the battery.</p>
+  </header>
+
+  <main>
+    <div id="bench">
+      <svg id="cables" aria-hidden="true"></svg>
+
+      <div class="benchColumn">
+        <h2>Sources</h2>
+
+        <div class="part source">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <rect class="shape" x="40" y="10" width="20" height="10" rx="3"/>
+            <rect class="outline" x="28" y="18" width="44" height="72" rx="8"/>
+            <rect id="batteryFill" x="33" y="23" width="34" height="62" rx="4"/>
+          </svg>
+          <h3>Battery</h3>
+          <p>12 V, <span id="batteryLevel">100%</span></p>
+          <button class="port" data-source="battery" type="button" aria-pressed="false" aria-label="Battery outlet"></button>
+          <button class="port" data-device="battery" type="button" aria-pressed="false" aria-label="Battery charging port" title="Charge the battery here"></button>
+        </div>
+
+        <div class="part source">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <rect class="outline" x="15" y="15" width="70" height="70" rx="12"/>
+            <circle class="shape" cx="50" cy="50" r="26"/>
+            <circle class="hole" cx="40" cy="50" r="4"/>
+            <circle class="hole" cx="60" cy="50" r="4"/>
+            <circle class="hole" cx="50" cy="60" r="4"/>
+          </svg>
+          <h3>Wall socket</h3>
+          <p>230 V</p>
+          <button class="port" data-source="socket" type="button" aria-pressed="false" aria-label="Wall socket outlet"></button>
+        </div>
+
+        <div class="part source">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <circle id="sun" cx="76" cy="20" r="12"/>
+            <path class="outline" d="M24 40H84L74 82H10Z"/>
+            <path class="lines" d="M44 40L32 82M64 40L53 82M19 54H81M15 68H77"/>
+          </svg>
+          <h3>Solar panel</h3>
+          <p>12 V, <span id="solarState">60 W</span></p>
+          <input id="sunPower" type="range" min="0" max="100" value="100" aria-label="Sunlight in percent">
+          <button class="port" data-source="solar" type="button" aria-pressed="false" aria-label="Solar panel outlet"></button>
+        </div>
+      </div>
+
+      <div class="benchColumn">
+        <h2>Devices</h2>
+
+        <div class="part device" data-part="bulb">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="glow" cx="50" cy="42" r="40"/>
+            <path class="bulbGlass" d="M50 14A27 27 0 0 0 34 63Q38 67 38 72H62Q62 67 66 63A27 27 0 0 0 50 14Z"/>
+            <path class="filament" d="M42 70V50L46 44L50 50L54 44L58 50V70"/>
+            <rect class="shape" x="38" y="74" width="24" height="14" rx="4"/>
+          </svg>
+          <h3>Light bulb</h3>
+          <p class="deviceState">off</p>
+          <button class="port" data-device="bulb" type="button" aria-pressed="false" aria-label="Light bulb plug"></button>
+        </div>
+
+        <div class="part device" data-part="fan">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="shape" d="M46 72H54V86H68V92H32V86H46Z"/>
+            <circle class="outline fanPanel" cx="50" cy="42" r="34"/>
+            <g class="blades">
+              <path class="shape" d="M50 42Q38 26 50 12Q62 20 50 42Z"/>
+              <path class="shape" d="M50 42Q38 26 50 12Q62 20 50 42Z" transform="rotate(120 50 42)"/>
+              <path class="shape" d="M50 42Q38 26 50 12Q62 20 50 42Z" transform="rotate(240 50 42)"/>
+            </g>
+            <circle class="motionBlur" cx="50" cy="42" r="32"/>
+            <circle class="hole" cx="50" cy="42" r="5"/>
+          </svg>
+          <h3>Fan</h3>
+          <p class="deviceState">off</p>
+          <input id="fanPower" type="range" min="20" max="100" value="60" aria-label="Fan speed in percent">
+          <button class="port" data-device="fan" type="button" aria-pressed="false" aria-label="Fan plug"></button>
+        </div>
+
+        <div class="part device" data-part="radio">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="lines" d="M28 36L66 12"/>
+            <rect class="outline" x="12" y="36" width="76" height="48" rx="8"/>
+            <circle class="shape speaker" cx="34" cy="60" r="15"/>
+            <path class="lines" d="M58 48H80M58 56H80"/>
+            <circle class="shape" cx="62" cy="71" r="5"/>
+            <circle class="shape" cx="77" cy="71" r="5"/>
+            <g class="note">
+              <path d="M79 24V4L97 0V20"/>
+              <ellipse cx="74" cy="25" rx="6" ry="4.5" transform="rotate(-20 74 25)"/>
+              <ellipse cx="92" cy="21" rx="6" ry="4.5" transform="rotate(-20 92 21)"/>
+            </g>
+          </svg>
+          <h3>Radio</h3>
+          <p class="deviceState">off</p>
+          <button class="port" data-device="radio" type="button" aria-pressed="false" aria-label="Radio plug"></button>
+        </div>
+
+        <div class="part device" data-part="phone">
+          <svg class="partIcon" viewBox="0 0 100 100" aria-hidden="true">
+            <rect class="outline" x="28" y="8" width="44" height="84" rx="9"/>
+            <rect id="phoneFill" x="34" y="18" width="32" height="62" rx="3"/>
+            <circle class="shape" cx="50" cy="86" r="2.5"/>
+          </svg>
+          <h3>Phone</h3>
+          <p class="deviceState">20%</p>
+          <button class="port" data-device="phone" type="button" aria-pressed="false" aria-label="Phone plug"></button>
+        </div>
+      </div>
+    </div>
+
+    <p id="status" role="status">Nothing is plugged in yet.</p>
+    <button id="resetButton" class="btn" type="button">Reset</button>
+  </main>
+
+  <div id="footerComponent"></div>
+</body>
+<!-- JavaScript -->
+<script src="../../src/scripts/main.js"></script>
+<script src="../../src/scripts/components.js"></script>
+<script src="./wires.js"></script>
+</html>

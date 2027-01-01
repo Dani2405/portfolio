@@ -1,0 +1,29 @@
+<!DOCTYPE>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bird Shooter, a small browser mini-game by Daniel Fischer.">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>Bird Shooter - Daniel Fischer</title>
+</head>
+<body>
+  <div id="content">
+    <h1 id="title">Bird Shooter</h1>
+    <div id="screen">
+      <div id="buttonContainer">
+        <button id="playButton" type="button">
+          <img src="./assets/play.png" alt="Play">
+        </button>
+      </div>
+    </div>
+    <div id="gameInfo" hidden>
+      <p>Score: <span id="gameScore">0</span></p>
+      <p>Best: <span id="gameBest">0</span></p>
+      <p>Lives: <span id="gameLives">10</span></p>
+    </div>
+  </div>
+  <script src="./behaviour.js"></script>
+</body>
+</html>

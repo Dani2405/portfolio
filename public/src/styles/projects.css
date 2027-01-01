@@ -1,0 +1,495 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v8.4.14,
+* Autoprefixer: v10.4.7
+* Browsers: last 4 version
+*/
+
+.projectHeader h1 {
+  font-size: 4em;
+  letter-spacing: 10px;
+  margin-bottom: 0;
+}
+
+header #headerProjectLogo {
+  width: 300px;
+  height: 300px;
+  border-radius: 300px;
+  border: 7.5px solid var(--accent);
+  background-repeat: no-repeat;
+}
+
+section {
+  min-height: 100vh;
+  height: auto;
+}
+
+section hr {
+  margin: 100px auto;
+}
+
+section a {
+  color: white;
+}
+
+section a:hover {
+  color: var(--link-color-hover);
+  text-decoration: underline;
+}
+
+.projectCategory {
+  width: 80%;
+  margin: auto;
+}
+
+.projectCategory h4 {
+  font-size: 56px;
+  margin-bottom: 15px;
+  margin-top: 150px;
+}
+
+.projectCategory .projectItem h4 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  margin-top: 25px;
+}
+
+.projectList {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-flow: column;
+  flex-flow: column;
+}
+
+.projectItem {
+  margin-bottom: 25px;
+}
+
+#project .appIcon {
+  height: 40px;
+  margin-bottom: -10px;
+  border-radius: 10px;
+}
+
+#projectViewToggler {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: space-evenly;
+  -ms-flex-pack: space-evenly;
+  justify-content: space-evenly;
+  text-align: center;
+}
+
+#projectViewToggler a {
+  display: block;
+  width: 100%;
+  padding: 25px;
+  font-size: 32px;
+  height: 100%;
+  border-radius: 0 0 5px 5px;
+}
+
+#activeProject {
+  border-top: 2px solid var(--primary-color);
+}
+
+#inactiveProject {
+  background: #060606;
+}
+
+#projectViewToggler #inactiveProject:nth-child(2) {
+  animation: glow .75s 2 alternate ease-out;
+}
+
+@keyframes glow {
+  to {
+    color: white;
+    box-shadow: 0 0px 10px rgb(191, 243, 255);
+  }
+}
+
+#inactiveProject:hover {
+  background: #313b3d;
+}
+
+#groupProjects {
+  display: none
+}
+
+.projectItem ul {
+  margin: 5px;
+  list-style-type: circle;
+}
+
+.projectItem li {
+  padding: 5px;
+}
+
+.projectItem hr {
+  margin: 100px auto;
+}
+
+.projectPreviewTitle {
+  font-size: 20px !important;
+}
+
+.projectTech {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+}
+
+.projectTech svg {
+  width: 50px;
+  padding: 10px;
+}
+
+.projectTech svg:hover {
+  color: var(--link-color-hover);
+}
+
+.projectPreviews {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  width: 100%;
+  -webkit-box-pack: space-evenly;
+  -ms-flex-pack: space-evenly;
+  justify-content: space-evenly;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.projectPreviews img, .projectPreviews video {
+  width: 25.5%;
+  border-radius: 5px;
+  margin-bottom: 50px;
+}
+
+.projectItem .modelsPrev {
+  margin-bottom: 25px;
+}
+
+.modelsPrev video, .modelsPrev img {
+  width: 45%;
+  border-radius: 5px;
+}
+
+.modelsPrev video {
+  margin-bottom: 25px;
+}
+
+.drawingPrev p {
+  width: 45%;
+}
+
+.projectPreview {
+  margin-top: 15px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-flow: column;
+  flex-flow: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.projectPreview img {
+  border-radius: 5px;
+  height: auto;
+  width: auto;
+  max-width: 100%;
+}
+
+.videoContainer {
+  position: relative; /* New addition */
+  padding-bottom: 56.25%; /* Key change for aspect ratio */
+}
+
+#gamePlayDemo {
+  -webkit-box-flex: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  width: 100%;
+  height: 256px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.projectPreviewDesc {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.drawingPrev img {
+  width: 75%;
+}
+
+#mockups img {
+  width: 80%;
+}
+
+.teamList {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-pack: distribute;
+  justify-content: space-around;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.teamListItem {
+  padding: 15px;
+  border-radius: 25px;
+  margin-bottom: 25px;
+}
+
+.teamListItem:hover {
+  background: #0e0f10;
+}
+
+.teamListItem p {
+  text-align: center;
+}
+
+.teamListItemIcon {
+  width: 200px;
+  height: 200px;
+  border-radius: 200px;
+  border: 5px solid var(--accent);
+  background: #313B3D;
+}
+
+.teamRole {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Algorithms */
+.graphCanvas {
+  width: 100%;
+  height: 500px;
+  padding: 5px;
+  background: #0F1011;
+  border-radius: 10px;
+  border: 5px solid var(--secondary-color);
+}
+
+.btn {
+  width: auto;
+  color: var(--primary);
+  background-color: var(--primary-color);
+  padding: 10px 25px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 20px;
+  letter-spacing: 2px;
+  border: 2px solid var(--secondary-color);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background-color: var(--primary);
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.txtBox {
+  width: auto;
+  margin: auto;
+  padding: 10px 25px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background-color: var(--primary);
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.btnContainer {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: fit-content;
+  -ms-flex: fit-content;
+  flex: fit-content;
+  -ms-flex-pack: distribute;
+  justify-content: space-around;
+  padding: 25px 0px;
+}
+
+#groupProjects {
+  height: auto
+}
+
+.projectGroupItems {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: space-evenly;
+  -ms-flex-pack: space-evenly;
+  -ms-flex-item-align: center;
+  -ms-grid-row-align: center;
+  align-self: center;
+  -ms-grid-column-align: center;
+  justify-self: center;
+  justify-content: space-evenly;
+  -ms-flex-line-pack: distribute;
+  align-content: space-around;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.projectGroupItem {
+  padding: 15px;
+  border-radius: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-flow: column;
+  flex-flow: column;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-bottom: 25px;
+  color: var(--link-color-hover);
+}
+
+.projectGroupItem:hover {
+  background-color: #0F1011;
+}
+
+.projectGroupItem h4 {
+  font-size: 2em;
+  margin: .67em 0;
+  text-align: center;
+}
+
+a .projectGroupItem h4 {
+  text-decoration: underline;
+}
+
+.projectGroupItem p {
+  max-width: 350px;
+  margin-top: 0;
+  text-align: center;
+}
+
+.projectGroupIcon {
+  width: 250px;
+  height: 250px;
+  border-radius: 250px;
+  background-color: var(--primary);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center center;
+  border: 5px solid var(--accent);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  font-size: 75px;
+}
+
+
+/*----------------------------------------------------------------------------------------------------
+ * Mobile
+----------------------------------------------------------------------------------------------------*/
+
+/*-------------------*/
+@media only screen and (max-width: 950px) {
+  .projectHeader h1 {
+    font-size: 1.5em;
+    padding: 0 5px;
+  }
+
+  .projectCategory h4 {
+    font-size: 28px;
+  }
+
+  .projectList h4 {
+    font-size: 32px;
+  }
+
+  .projectItem h4:first-child {
+    font-size: 24px !important;
+  }
+
+  .projectPreviews {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-flow: column;
+    flex-flow: column;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+  }
+
+  .projectPreviews img, .projectPreviews video {
+    width: 100% !important;
+    margin-bottom: 25px;
+  }
+
+  .projectPreview img, .projectPreview video {
+    height: auto;
+    width: 100%;
+  }
+
+  .projectItem .modelsPrev {
+    margin-bottom: 0;
+  }
+
+  .projectItem .drawingPrev {
+    margin-bottom: -50px;
+  }
+
+  .drawingPrev img {
+    width: 100% !important;
+  }
+
+  .drawingPrev p {
+    width: 100%;
+  }
+
+  .modelsPrev video {
+    width: 100%;
+    border-radius: 5px;
+  }
+
+  .projectPreviewTitle {
+    font-size: 20px !important;
+  }
+
+  #mockups img {
+    width: 100%;
+    height: 100%;
+  }
+}
