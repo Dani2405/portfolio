@@ -1,18 +1,12 @@
 import type { Metadata } from 'next';
-import Emoji from '@/components/common/Emoji';
-import projectStyles from '@/components/projects/Projects.module.css';
-import styles from './Skills.module.css';
+import Languages from '@/components/common/Languages';
+import PageHeader from '@/components/common/PageHeader';
+import { card, cardTitle } from '@/components/common/card';
 
 export const metadata: Metadata = {
   title: 'Skills - Daniel Fischer',
   description: 'Technical skills of Daniel Fischer: frontend, backend, mobile, AWS cloud, IT systems, game engines and design tools.',
 };
-
-const languages = [
-  { flag: '🇺🇸', name: 'English', level: 'C2' },
-  { flag: '🇮🇹', name: 'Italian', level: 'Native' },
-  { flag: '🇩🇪', name: 'German', level: 'Native' },
-];
 
 const technologies = [
   { title: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS'] },
@@ -25,40 +19,25 @@ const technologies = [
   { title: 'Design', items: ['Photoshop', 'Adobe XD'] },
 ];
 
+const sectionTitle = 'mt-[100px] text-left text-[2.5em] tracking-[normal] first:mt-0 laptop:text-center laptop:leading-[50px] tablet:text-[28px]';
+
 export default function SkillsPage() {
   return (
     <>
-      <header id="home" className={projectStyles.header}>
-        <div>
-          <h1>Skills</h1>
-        </div>
-      </header>
+      <PageHeader title="Skills" />
 
-      <section id="skills" className={styles.skills}>
-        <div id="skillLists">
-          <h3 className="skillSectionTitle" aria-level={2}>Languages</h3>
-          <div id="skillListLanguages" className="skillList">
-            {languages.map(({ flag, name, level }) => (
-              <div className="skillListItem" key={name}>
-                <h4 aria-level={3}><Emoji>{flag}</Emoji> {name}</h4>
-                <div className="percBg">
-                  <div className="percBar" style={{ width: '100%' }}>
-                    <div>{level}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section id="skills" className="h-fit min-h-screen leading-[28px]">
+        <div className="flex flex-col justify-evenly">
+          <h3 className={sectionTitle} aria-level={2}>Languages</h3>
+          <Languages stacked headingLevel={3} />
 
-          <hr />
+          <hr className="my-[100px]" />
 
-          <h3 className="skillSectionTitle" aria-level={2}>Technologies</h3>
+          <h3 className={sectionTitle} aria-level={2}>Technologies</h3>
           {technologies.map(({ title, items }) => (
-            <div className="skillList" key={title}>
-              <div className="skillListCategory">
-                <h4 aria-level={3}>{title}</h4>
-                {items.map((item) => <div className="skillListItem" key={item}>{item}</div>)}
-              </div>
+            <div className={`${card} mb-[25px]`} key={title}>
+              <h4 className={`${cardTitle} tablet:text-[26px]`} aria-level={3}>{title}</h4>
+              {items.map((item) => <div className="mb-[25px]" key={item}>{item}</div>)}
             </div>
           ))}
         </div>

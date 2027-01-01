@@ -1,7 +1,11 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react';
-import styles from './Projects.module.css';
+import { ProjectSection } from './ProjectParts';
+
+const tab = 'block w-full rounded-b-[5px] p-[25px] text-[32px]';
+const activeTab = 'border-0 border-t-2 border-solid border-body';
+const inactiveTab = 'bg-[#060606] even:animate-glow hover:bg-steel';
 
 /**
  * Toggle between solo projects and group projects, #group in the address opens the group projects
@@ -19,18 +23,18 @@ const ProjectTabs = ({ soloTitle = 'Solo Projects', solo, group }: { soloTitle?:
 
   return (
     <>
-      <div className={styles.tabs}>
-        <a href="#solo" className={showGroup ? styles.inactiveTab : styles.activeTab}>Solo Projects</a>
-        <a href="#group" className={showGroup ? styles.activeTab : styles.inactiveTab}>Group Projects</a>
+      <div className="flex justify-evenly text-center">
+        <a href="#solo" className={`${tab} ${showGroup ? inactiveTab : activeTab}`}>Solo Projects</a>
+        <a href="#group" className={`${tab} ${showGroup ? activeTab : inactiveTab}`}>Group Projects</a>
       </div>
-      <section className={styles.project} style={{ display: showGroup ? 'none' : 'block' }}>
+      <ProjectSection hidden={showGroup}>
         <h3>{soloTitle}</h3>
         {solo}
-      </section>
-      <section className={styles.project} style={{ display: showGroup ? 'block' : 'none' }}>
+      </ProjectSection>
+      <ProjectSection hidden={!showGroup}>
         <h3>Group Projects</h3>
         {group}
-      </section>
+      </ProjectSection>
     </>
   );
 };

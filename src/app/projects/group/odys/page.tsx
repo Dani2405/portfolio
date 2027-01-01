@@ -1,7 +1,19 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Preview, ProjectHeader, Tech } from '@/components/projects/ProjectParts';
-import styles from '@/components/projects/Projects.module.css';
+import {
+  AppIcon,
+  Category,
+  Item,
+  ItemTitle,
+  List,
+  ListTitle,
+  PartTitle,
+  Preview,
+  Previews,
+  ProjectHeader,
+  ProjectSection,
+  Tech,
+} from '@/components/projects/ProjectParts';
 
 export const metadata: Metadata = {
   title: 'Odys Group - Daniel Fischer',
@@ -23,138 +35,138 @@ export default function OdysPage() {
         ]}
       />
 
-      <section className={styles.project}>
+      <ProjectSection>
         <h3>Details</h3>
-        <div className={styles.category}>
+        <Category>
           <p>Built SaaS apps and client websites in a team of 5.</p>
-        </div>
+        </Category>
 
-        <div className={styles.category}>
-          <div className={styles.list}>
-            <h4 id="mobileApps">Mobile Apps</h4>
-            <div className={styles.item}>
-              <h4>Quotio (2021) <Image className={styles.appIcon} src="/projects/group/odys/quotio.png" alt="quotio" width={512} height={512} /></h4>
+        <Category>
+          <List>
+            <ListTitle id="mobileApps">Mobile Apps</ListTitle>
+            <Item>
+              <ItemTitle>Quotio (2021) <AppIcon src="/projects/group/odys/quotio.png" alt="quotio" width={512} height={512} /></ItemTitle>
               <p>Published</p>
 
-              <h4>Development</h4>
-              <h4 className={styles.previewTitle}>Technologies:</h4>
+              <ItemTitle>Development</ItemTitle>
+              <PartTitle>Technologies:</PartTitle>
               <Tech names={['Dart', 'Flutter']} />
 
-              <h4 className={styles.previewTitle}>Final product</h4>
-              <div className={styles.previews}>
+              <PartTitle>Final product</PartTitle>
+              <Previews>
                 <Image src="/projects/group/odys/quotioapp1.png" alt="Quotio screenshot 1" width={1440} height={2774} />
                 <Image src="/projects/group/odys/quotioapp2.png" alt="Quotio screenshot 2" width={1440} height={2774} />
-              </div>
+              </Previews>
 
-              <h4 className={styles.previewTitle}>Mockup</h4>
-              <div className={styles.previews}>
+              <PartTitle>Mockup</PartTitle>
+              <Previews>
                 <Image src="/projects/group/odys/quotio1.png" alt="Quotio mockup 1" width={375} height={812} />
                 <Image src="/projects/group/odys/quotio2.png" alt="Quotio mockup 2" width={375} height={812} />
-              </div>
-            </div>
+              </Previews>
+            </Item>
 
             <hr />
 
-            <div className={styles.item}>
-              <h4>Drinkio <Image className={styles.appIcon} src="/projects/group/odys/drinkio.png" alt="drinkio" width={512} height={512} /></h4>
+            <Item>
+              <ItemTitle>Drinkio <AppIcon src="/projects/group/odys/drinkio.png" alt="drinkio" width={512} height={512} /></ItemTitle>
               <p>Unpublished</p>
 
-              <h4>Development</h4>
-              <h4 className={styles.previewTitle}>Technologies:</h4>
+              <ItemTitle>Development</ItemTitle>
+              <PartTitle>Technologies:</PartTitle>
               <Tech names={['Dart', 'Flutter']} />
 
-              <h4 className={styles.previewTitle}>Final product</h4>
-              <div className={styles.previews}>
+              <PartTitle>Final product</PartTitle>
+              <Previews>
                 <Image src="/projects/group/odys/drinkioapp1.png" alt="Drinkio screenshot 1" width={1440} height={2772} />
                 <Image src="/projects/group/odys/drinkioapp2.png" alt="Drinkio screenshot 2" width={1440} height={2772} />
                 <Image src="/projects/group/odys/drinkioapp3.png" alt="Drinkio screenshot 3" width={1440} height={2772} />
                 <Image src="/projects/group/odys/drinkioapp4.png" alt="Drinkio screenshot 4" width={1440} height={2772} />
-              </div>
+              </Previews>
 
-              <h4 className={styles.previewTitle}>Mockup</h4>
-              <div className={styles.previews}>
+              <PartTitle>Mockup</PartTitle>
+              <Previews>
                 <Image src="/projects/group/odys/drinkio1.png" alt="Drinkio mockup 1" width={375} height={812} />
                 <Image src="/projects/group/odys/drinkio2.png" alt="Drinkio mockup 2" width={375} height={812} />
                 <Image src="/projects/group/odys/drinkio3.png" alt="Drinkio mockup 3" width={375} height={812} />
                 <Image src="/projects/group/odys/drinkio4.png" alt="Drinkio mockup 4" width={375} height={812} />
-              </div>
-            </div>
+              </Previews>
+            </Item>
 
             <hr />
 
-            <div className={styles.item}>
-              <h4 id="gameDev">CarDestroyer</h4>
+            <Item>
+              <ItemTitle id="gameDev">CarDestroyer</ItemTitle>
               <p>Unpublished</p>
 
-              <h4>Development</h4>
-              <h4 className={styles.previewTitle}>Technologies:</h4>
+              <ItemTitle>Development</ItemTitle>
+              <PartTitle>Technologies:</PartTitle>
               <Tech names={['Unity']} />
 
-              <h4 className={styles.previewTitle}>Final product</h4>
-              <div className={styles.previews}>
+              <PartTitle>Final product</PartTitle>
+              <Previews>
                 <Image src="/projects/group/odys/cardestroyer1.png" alt="CarDestroyer screenshot 1" width={357} height={634} />
                 <Image src="/projects/group/odys/cardestroyer2.png" alt="CarDestroyer screenshot 2" width={357} height={634} />
                 <Image src="/projects/group/odys/cardestroyer3.png" alt="CarDestroyer screenshot 3" width={357} height={634} />
-              </div>
-            </div>
-          </div>
-        </div>
+              </Previews>
+            </Item>
+          </List>
+        </Category>
 
         <hr />
 
-        <div className={styles.category}>
-          <div className={styles.list}>
-            <h4 id="webDev">Web/Desktop</h4>
-            <div className={styles.item}>
-              <h4>Oppy (2021)</h4>
+        <Category>
+          <List>
+            <ListTitle id="webDev">Web/Desktop</ListTitle>
+            <Item>
+              <ItemTitle>Oppy (2021)</ItemTitle>
               <Tech names={['HTML5', 'CSS3', 'JavaScript']}>
-                <h4 className={styles.previewTitle}>Technologies:</h4>
+                <PartTitle>Technologies:</PartTitle>
               </Tech>
               <Preview src="/projects/solo/web/oppy.png" alt="Oppy website" width={1920} height={1080} />
-            </div>
+            </Item>
 
-            <div className={styles.item}>
-              <h4>BAM (2021)</h4>
+            <Item>
+              <ItemTitle>BAM (2021)</ItemTitle>
               <Tech names={['Wordpress']}>
-                <h4 className={styles.previewTitle}>Technologies:</h4>
+                <PartTitle>Technologies:</PartTitle>
               </Tech>
               <Preview src="/projects/group/odys/bam.png" alt="BAM website" width={1920} height={1080} />
-            </div>
+            </Item>
 
-            <div className={styles.item}>
-              <h4>FR Design Portfolio (2020)</h4>
+            <Item>
+              <ItemTitle>FR Design Portfolio (2020)</ItemTitle>
               <Tech names={['React', 'Gatsby', 'Wordpress']}>
-                <h4 className={styles.previewTitle}>Technologies:</h4>
+                <PartTitle>Technologies:</PartTitle>
               </Tech>
               <Preview src="/projects/group/odys/fr.png" alt="FR Design Portfolio website" width={1920} height={1080} />
-            </div>
+            </Item>
 
-            <div className={styles.item}>
-              <h4>Sonorum (2020)</h4>
+            <Item>
+              <ItemTitle>Sonorum (2020)</ItemTitle>
               <Tech names={['Wix']}>
-                <h4 className={styles.previewTitle}>Technologies:</h4>
+                <PartTitle>Technologies:</PartTitle>
               </Tech>
               <Preview src="/projects/group/odys/sonorum.png" alt="Sonorum website" width={1920} height={1080} />
-            </div>
+            </Item>
 
-            <div className={styles.item}>
-              <h4>Distorted (2020)</h4>
+            <Item>
+              <ItemTitle>Distorted (2020)</ItemTitle>
               <Tech names={['Wordpress']}>
-                <h4 className={styles.previewTitle}>Technologies:</h4>
+                <PartTitle>Technologies:</PartTitle>
               </Tech>
               <Preview src="/projects/group/odys/distorted.png" alt="Distorted website" width={1920} height={1080} />
-            </div>
+            </Item>
 
-            <div className={styles.item}>
-              <h4>Odys Group (2019)</h4>
+            <Item>
+              <ItemTitle>Odys Group (2019)</ItemTitle>
               <Tech names={['HTML5', 'CSS3', 'JavaScript']}>
-                <h4 className={styles.previewTitle}>Technologies:</h4>
+                <PartTitle>Technologies:</PartTitle>
               </Tech>
               <Preview src="/projects/group/odys/odys.png" alt="Odys Group website" width={1920} height={1080} />
-            </div>
-          </div>
-        </div>
-      </section>
+            </Item>
+          </List>
+        </Category>
+      </ProjectSection>
     </>
   );
 }

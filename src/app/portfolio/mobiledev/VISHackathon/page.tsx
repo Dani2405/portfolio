@@ -1,7 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ProjectHeader, Tech } from '@/components/projects/ProjectParts';
-import styles from '@/components/projects/Projects.module.css';
+import {
+  Category,
+  Item,
+  ItemTitle,
+  List,
+  ListTitle,
+  PartTitle,
+  Previews,
+  ProjectHeader,
+  ProjectSection,
+  Tech,
+} from '@/components/projects/ProjectParts';
 
 export const metadata: Metadata = {
   title: 'Welp - Daniel Fischer',
@@ -16,44 +26,44 @@ export default function WelpPage() {
         title={<>ETH Zürich - VIScon<br />Hackathon 2023.10: Welp</>}
       />
 
-      <section className={styles.project}>
+      <ProjectSection>
         <h3>Details</h3>
-        <div className={styles.category}>
-          <div className={styles.list}>
-            <h4>Welp</h4>
-            <div className={styles.item}>
+        <Category>
+          <List>
+            <ListTitle>Welp</ListTitle>
+            <Item>
               <p>An app concept for ETH canteens where students can browse dishes, rate them and see how busy each place is. Made with a team at VIScon Hackathon 2023.</p>
-              <h4>Development</h4>
-              <h4 className={styles.previewTitle}>Technologies:</h4>
+              <ItemTitle>Development</ItemTitle>
+              <PartTitle>Technologies:</PartTitle>
               <Tech names={['Dart', 'Flutter', 'Firebase']} />
 
-              <h4>Mockup</h4>
+              <ItemTitle>Mockup</ItemTitle>
 
-              <h4 className={styles.previewTitle}>Home</h4>
-              <div className={styles.previews}>
+              <PartTitle>Home</PartTitle>
+              <Previews>
                 <Image src="/projects/group/VISHackathon/Home_1.png" alt="Welp home mockup 1" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Home_2.png" alt="Welp home mockup 2" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Home_3.png" alt="Welp home mockup 3" width={411} height={823} />
-              </div>
+              </Previews>
 
-              <h4 className={styles.previewTitle}>Mensa</h4>
-              <div className={styles.previews}>
+              <PartTitle>Mensa</PartTitle>
+              <Previews>
                 <Image src="/projects/group/VISHackathon/Mensa_1.png" alt="Welp mensa mockup 1" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Mensa_2.png" alt="Welp mensa mockup 2" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Mensa_3.png" alt="Welp mensa mockup 3" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Mensa_4.png" alt="Welp mensa mockup 4" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Mensa_5.png" alt="Welp mensa mockup 5" width={411} height={823} />
-              </div>
+              </Previews>
 
-              <h4 className={styles.previewTitle}>Dish</h4>
-              <div className={styles.previews}>
+              <PartTitle>Dish</PartTitle>
+              <Previews>
                 <Image src="/projects/group/VISHackathon/Dish_1.png" alt="Welp dish mockup 1" width={411} height={823} />
                 <Image src="/projects/group/VISHackathon/Dish_2.png" alt="Welp dish mockup 2" width={411} height={823} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+              </Previews>
+            </Item>
+          </List>
+        </Category>
+      </ProjectSection>
     </>
   );
 }

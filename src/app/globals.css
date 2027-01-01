@@ -2,20 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- *  Imports
- *  Libraries
- *  General
- *  Header/Home
- *  Portfolio
- *  Playground
- *  Skills
- * // MOBILE
- */
-
-/*
-  Imports           ----------------------------------------------------------------------------------------------------
-*/
 @font-face {
   font-family: 'TheScientist';
   src: url('../../public/fonts/TheScientist.ttf') format('truetype');
@@ -24,553 +10,112 @@
   font-display: swap;
 }
 
-/*
- * Libraries        ----------------------------------------------------------------------------------------------------
- */
-img.emoji {
-  /* Since we are using SVGs, you have to change the width using CSS */
-  width: 1.5em;
-  height: auto;
-  margin-bottom: -7.5px;
-
-  /*
-  This is to make the emojis feel like actual emojis to
-  the user and they won't act like images. This makes the emojis
-  non-reactive to any mouse events such as dragging,
-  hovering, clicking etc. Makes it feel like its actual text.
-  */
-  pointer-events: none;
-}
-
-/*
- * General          ----------------------------------------------------------------------------------------------------
- */
-:root {
-  --primary: #111415;
-  --secondary: #161A1B;
-  --accent: #0f1011;
-  --primary-color: #7F97A1;
-  --secondary-color: #53646a;
-  --link-color: #7F97A1;
-  --link-color-hover: #c6d3d7;
-  --content-width: 1350px;
-}
-
-html, body {
-  width: 100%;
-  margin: 0;
-  color: var(--primary-color);
-  background: -o-linear-gradient(60deg, var(--secondary) 0%, var(--accent) 100%);
-  background: linear-gradient(30deg, var(--secondary) 0%, var(--accent) 100%);
-  font-size: 18px;
-  letter-spacing: 1px;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  background-color: var(--secondary);
-  box-shadow: none;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background-color: rgba(0, 0, 0, 0.2);
-}
-
-::-webkit-scrollbar-track {
-  border-radius: 10px;
-  background-color: #f5f5f5;
-  background-color: transparent;
-  box-shadow: none;
-}
-
-a {
-  color: var(--link-color);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-a svg:hover {
-  color: var(--link-color-hover);
-}
-
-img {
-  pointer-events: none;
-}
-
-hr {
-  width: 50%;
-  margin: auto;
-  border: 1px solid var(--accent);
-  border-radius: 5px;
-  height: 1px;
-  background: var(--accent);
-}
-
-header, section {
-  height: 100vh;
-  scroll-snap-align: start;
-}
-
-section {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 5% 7.5%;
-}
-
-section h3 {
-  font-size: 4.5em;
-  text-align: right;
-  letter-spacing: 15px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-/*
- * Header           ----------------------------------------------------------------------------------------------------
-*/
-
-header {
-  background: var(--primary);
-  background: -o-linear-gradient(45deg, var(--secondary) 25%, var(--accent) 100%);
-  background: linear-gradient(45deg, var(--secondary) 25%, var(--accent) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-header h2 {
-  color: var(--secondary-color);
-}
-
-header #headerContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-header #headerAvatar {
-  width: 300px;
-  height: 300px;
-  border-radius: 300px;
-  border: 7.5px solid var(--accent);
-  background-color: #313b3d;
-  background-image: url("/favicon.png");
-  background-size: 300px 300px;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-
-.links {
-  margin-top: 50px;
-  display: flex;
-  justify-content: center;
-}
-
-.links svg {
-  width: 50px;
-}
-
-/*
- *  Projects        ----------------------------------------------------------------------------------------------------
- */
-
-#portfolio {
-  height: auto;
-}
-
-#portfolio h4 {
-  font-size: 2em;
-}
-
-#portfolio .projectList {
-  display: flex;
-  justify-content: space-evenly;
-  text-align: center;
-  flex-wrap: wrap;
-}
-#portfolio .projectItem {
-  padding: 15px;
-  border-radius: 10px;
-  display: flex;
-  flex-flow: column;
-  justify-content: center;
-  align-items: center;
-}
-
-#portfolio .projectItem:hover {
-  background-color: #0F1011;
-}
-
-#portfolio .projectItem h4 {
-  margin: .67em 0;
-  color: var(--link-color-hover);
-  text-decoration: underline;
-}
-
-#featuredProject {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 50px;
-  width: auto;
-  margin-bottom: 50px;
-}
-
-#featuredProject img {
-  width: 200px;
-  height: auto;
-  border-radius: 5px;
-}
-
-#featuredProject div {
-  flex: 1 1 250px;
-}
-
-#featuredProject a {
-  color: var(--link-color-hover);
-  text-decoration: underline;
-}
-
-#featuredProject h4 {
-  margin: 0;
-}
-
-#portfolio .projectIcon {
-  width: 250px;
-  height: 250px;
-  border-radius: 250px;
-  background-color: var(--primary);
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center center;
-  border: 5px solid var(--accent);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 75px;
-}
-
-#portfolio #soloProjectList .projectIcon {
-  background-size: 175px 175px, 250px 250px;
-}
-
-.disabled {
-  opacity: .35;
-  pointer-events: none;
-}
-
-.disabled h4 {
-  color: inherit;
-  text-decoration: none;
-}
-
-/*
- *  Playground      ----------------------------------------------------------------------------------------------------
- */
-
-#playground {
-  height: auto;
-}
-
-#playgroundList {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 25px;
-}
-
-#playgroundList a {
-  width: auto;
-}
-
-#playgroundList a:hover {
-  background-color: #0F1011;
-}
-
-body:has(.playgroundFrame) > nav,
-body:has(.playgroundFrame) > footer {
-  display: none !important;
-}
-
-body:has(.playgroundFrame) main {
-  width: 100%;
-  max-width: none;
-  padding: 0;
-  margin: 0;
-}
-
-#playgroundList img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 5px;
-}
-
-#playgroundList h4 {
-  font-size: 2em;
-  margin: 20px 0 10px;
-  color: var(--link-color-hover);
-  text-decoration: underline;
-}
-
-#playgroundList p {
-  margin: 0;
-}
-
-/*
- *  Skills          ----------------------------------------------------------------------------------------------------
- */
-#skills {
-  height: -webkit-fit-content;
-  height: -moz-fit-content;
-  height: fit-content;
-  line-height: 28px;
-}
-
-#skillLists {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-}
-
-.skillSectionTitle {
-  font-size: 2.5em;
-  letter-spacing: normal;
-  text-align: left;
-  margin-top: 100px;
-}
-
-.skillSectionTitle:first-child {
-  margin-top: 0;
-}
-
-.skillList {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-.skillListItem {
-  margin-bottom: 25px;
-}
-
-.skillListItem svg {
-  width: 100px;
-}
-
-.skillListItem svg text {
-  font-size: 10px;
-  text-align: center;
-  width: 100%;
-}
-
-.skillList h4 {
-  font-size: 2em;
-  margin: 0;
-  margin-bottom: 10px;
-  line-height: 40px;
-}
-
-.skillListCategory {
-  background-color: var(--primary);
-  padding: 25px;
-  border: 5px solid var(--accent);
-  border-radius: 15px;
-  width: 45%;
-}
-
-#skillListProgramming .skillListCategory {
-  margin-bottom: 25px;
-}
-
-#skillListLanguages .skillListItem {
-  width: 25%;
-}
-
-#skillListLanguages img.emoji{
-  margin-bottom: -15px;
-}
-
-#skillListLanguages .percBar {
-  background: -webkit-gradient(linear, left top, right top, from(#3a47d5), to(#00d2ff));
-  background: -o-linear-gradient(left, #3a47d5 0%, #00d2ff 100%);
-  background: linear-gradient(90deg, #3a47d5 0%, #00d2ff 100%);
-}
-
-.percBg {
-  width: 100%;
-  height: 10px;
-  background: var(--accent);
-  border-radius: 10px;
-}
-
-.percBar {
-  padding: 5px 0;
-  border-radius: 10px;
-  background: #41c988;
-  background: -o-linear-gradient(45deg, #5DBEFF -25%, #72FF5D 100%);
-  background: linear-gradient(45deg, #5DBEFF -25%, #72FF5D 100%);
-  width: 0;
-  text-align: right;
-}
-
-.percBar div {
-  font-size: 15px;
-  margin-bottom: -50px;
-  color: #93abb9;
-}
-
-#readMore {
-  display: flex;
-  justify-content: center;
-  margin-top: 50px;
-}
-
-#readMore hr {
-  width: 35%;
-}
-
-#readMore a {
-  font-size: 24px;
-  padding: 15px 25px;
-  color: white;
-  background: var(--accent);
-  text-align: center;
-}
-
-#readMore a:hover {
-  background: var(--primary);;
-}
-
-/*----------------------------------------------------------------------------------------------------
- * Mobile
-----------------------------------------------------------------------------------------------------*/
-
-/*-------------------*/
-@media only screen and (max-width: 1500px) {
-
-  #skills .skillSectionTitle {
-    line-height: 50px;
-    text-align: center;
-  }
-
-  #skillListLanguages {
-    flex-flow: column;
-  }
-
-  #skillListLanguages .skillListItem {
+/* Default styles of plain elements, everything else is styled with Tailwind classes in the components */
+@layer base {
+  html, body {
     width: 100%;
+    margin: 0;
+    color: theme('colors.body');
+    background: linear-gradient(30deg, theme('colors.secondary') 0%, theme('colors.accent') 100%);
+    font-size: 18px;
+    letter-spacing: 1px;
   }
 
-  #skillListProgramming .skillListCategory {
-    width: 100%;
+  ::-webkit-scrollbar {
+    width: 10px;
+    background-color: theme('colors.secondary');
+    box-shadow: none;
   }
-}
 
-/*-------------------*/
-@media only screen and (max-width: 1000px) and (orientation: landscape) {
-  section h3 {
-    font-size: 3em;
+  ::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
   }
-}
 
-/*-------------------*/
-@media only screen and (max-width: 950px) {
+  ::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background-color: transparent;
+    box-shadow: none;
+  }
 
-  section h3 {
-    font-size: 2.5em;
+  a {
+    color: theme('colors.body');
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  a svg:hover {
+    color: theme('colors.bright');
+  }
+
+  img {
+    pointer-events: none;
+  }
+
+  hr {
+    width: 50%;
+    margin: auto;
+    border: 1px solid theme('colors.accent');
+    border-radius: 5px;
+    height: 1px;
+    background: theme('colors.accent');
+  }
+
+  header, section {
+    height: 100vh;
+    scroll-snap-align: start;
+  }
+
+  header {
+    background: linear-gradient(45deg, theme('colors.secondary') 25%, theme('colors.accent') 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-  }
-
-  #playgroundList {
-    grid-template-columns: 1fr;
-  }
-
-  .projectList {
-    flex-flow: column;
-  }
-
-  .skillSectionTitle {
-    font-size: 24px;
-  }
-
-  #readMore hr {
-    width: 20%;
-  }
-
-}
-
-/*-------------------*/
-@media (orientation: landscape) and (max-width: 850px) {
-}
-
-/*-------------------*/
-@media only screen and (max-width: 580px) {
-  section h3 {
-    font-size: 2.25em;
-    letter-spacing: 5px;
-  }
-}
-
-/*-------------------*/
-@media only screen and (max-width: 500px) {
-
-}
-
-/*-------------------*/
-@media only screen and (max-width: 360px) {
-
-}
-
-/*-------------------*/
-@media only screen and (max-width: 320px) {
-  header h1 {
-    font-size: 1.25em;
   }
 
   header h2 {
-    font-size: .75em;
+    color: theme('colors.muted');
   }
 
-  header h3 {
-    font-size: .75em;
+  section {
+    max-width: theme('maxWidth.content');
+    margin: 0 auto;
+    padding: 5% 7.5%;
   }
 
-  #headerLinks {
-    width: 75%;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    margin: auto;
+  section h3 {
+    font-size: 4.5em;
+    text-align: right;
+    letter-spacing: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
   }
 
-  #headerLinks svg {
-    width: 30px;
+  @media (max-width: 1000px) and (orientation: landscape) {
+    section h3 {
+      font-size: 3em;
+    }
   }
 
-  header #headerAvatar {
-    width: 150px;
-    height: 150px;
-    background-size: 165px 165px;
+  @media (max-width: 950px) {
+    section h3 {
+      font-size: 2.5em;
+      text-align: center;
+    }
   }
 
-  .skillList {
-    width: 80%;
-    margin: auto;
+  @media (max-width: 580px) {
+    section h3 {
+      font-size: 2.25em;
+      letter-spacing: 5px;
+    }
   }
+}
 
-  #skillListProgramming .skillListCategory {
-    width: 80%;
-  }
-
-  .skillListCategory h4 {
-    font-size: 1.5em;
-  }
+/* The playground pages bring their own menu and footer */
+body:has(.playgroundFrame) > nav,
+body:has(.playgroundFrame) > footer {
+  display: none !important;
 }

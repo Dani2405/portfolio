@@ -1,4 +1,4 @@
-import styles from './Experience.module.css';
+import { card, cardTitle } from '../common/card';
 
 const Experience: React.FC = () => {
   const experience = [
@@ -29,14 +29,14 @@ const Experience: React.FC = () => {
   ];
 
   return (
-    <section id="experience" className={styles.experience}>
+    <section id="experience" className="h-auto">
       <h3>Experience</h3>
-      <div className="skillList">
+      <div className="flex flex-wrap justify-between tiny:mx-auto tiny:w-4/5">
         {experience.map((item) => (
-          <div key={`${item.role}-${item.company}`} className={`skillListCategory ${styles.item}`}>
-            <h4>{item.role}</h4>
-            <p className={styles.meta}>{item.company} | {item.dates}</p>
-            <p>{item.text}</p>
+          <div key={`${item.role}-${item.company}`} className={`${card} mb-[25px] w-[45%] laptop:w-full`}>
+            <h4 className={`${cardTitle} tiny:text-[1.5em]`}>{item.role}</h4>
+            <p className="mb-0 mt-[10px] font-bold leading-[28px] text-muted">{item.company} | {item.dates}</p>
+            <p className="mb-0 mt-[10px] leading-[28px]">{item.text}</p>
           </div>
         ))}
       </div>

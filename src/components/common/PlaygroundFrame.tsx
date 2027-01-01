@@ -4,10 +4,9 @@
 export default function PlaygroundFrame({ title, src }: { title: string; src: string }) {
   return (
     <iframe
-      className="playgroundFrame"
+      className="playgroundFrame block h-screen w-full border-0"
       title={title}
       src={src}
-      style={{ width: '100%', height: '100vh', border: 0, display: 'block' }}
     />
   );
 }

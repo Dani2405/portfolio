@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { card } from '../common/card';
 
 const items = [
   {
@@ -27,14 +28,14 @@ const items = [
 
 export default function Playground() {
   return (
-    <section id="playground">
+    <section id="playground" className="h-auto">
       <h3>Playground</h3>
-      <div id="playgroundList">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[25px] tablet:grid-cols-[1fr]">
         {items.map((item) => (
-          <Link className="skillListCategory" href={item.href} key={item.title}>
-            <Image src={item.image} alt={item.alt} width={960} height={600} loading="eager" />
-            <h4>{item.title}</h4>
-            <p>{item.description}</p>
+          <Link className={`${card} hover:bg-accent`} href={item.href} key={item.title}>
+            <Image className="block aspect-[16/10] h-auto w-full rounded-[5px] object-cover" src={item.image} alt={item.alt} width={960} height={600} loading="eager" />
+            <h4 className="mb-[10px] mt-[20px] text-[2em] text-bright underline">{item.title}</h4>
+            <p className="m-0">{item.description}</p>
           </Link>
         ))}
       </div>

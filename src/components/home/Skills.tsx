@@ -1,62 +1,37 @@
 import Link from 'next/link';
-import Emoji from '../common/Emoji';
+import Languages from '../common/Languages';
+import { card, cardTitle } from '../common/card';
+
+const technologies = [
+  { title: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS'] },
+  { title: 'Backend', items: ['Node.js', 'Java', 'Java Spring Boot (Basic)', 'PL/SQL', 'Oracle DB', 'Oracle APEX', 'MySQL'] },
+  { title: 'Mobile', items: ['Expo', 'React Native', 'Flutter', 'Dart'] },
+  { title: 'Cloud (AWS)', items: ['Lambda', 'API Gateway', 'DynamoDB', 'Cognito', 'Amplify', 'S3', 'RDS', 'EC2', 'CloudWatch', 'Route 53', 'AWS CLI'] },
+];
+
+const sectionTitle = 'mt-[100px] text-left text-[2.5em] tracking-[normal] first:mt-0 laptop:text-center laptop:leading-[50px] tablet:text-[24px]';
 
 const Skills: React.FC = () => {
   return (
-    <section id="skills">
+    <section id="skills" className="h-fit leading-[28px]">
       <h3>Skills</h3>
-      <div id="skillLists">
-        <h3 id="languages" className="skillSectionTitle">Languages</h3>
-        <div id="skillListLanguages" className="skillList">
-          <div className="skillListItem">
-            <h4><Emoji>🇺🇸</Emoji> English</h4>
-            <div className="percBg">
-              <div className="percBar" style={{width: '100%'}}>
-                <div>C2</div>
-              </div>
+      <div className="flex flex-col justify-evenly">
+        <h3 id="languages" className={sectionTitle}>Languages</h3>
+        <Languages />
+        <h3 id="programming" className={sectionTitle}>Technologies</h3>
+        <div className="flex flex-wrap justify-between tiny:mx-auto tiny:w-4/5">
+          {technologies.map(({ title, items }) => (
+            <div className={`${card} mb-[25px] w-[45%] laptop:w-full tiny:w-4/5`} key={title}>
+              <h4 className={`${cardTitle} tiny:text-[1.5em]`}>{title}</h4>
+              {items.map((item) => <div className="mb-[25px]" key={item}>{item}</div>)}
             </div>
-          </div>
-          <div className="skillListItem">
-            <h4><Emoji>🇮🇹</Emoji> Italian</h4>
-            <div className="percBg">
-              <div className="percBar" style={{width: '100%'}}>
-                <div>Native</div>
-              </div>
-            </div>
-          </div>
-          <div className="skillListItem">
-            <h4><Emoji>🇩🇪</Emoji> German</h4>
-            <div className="percBg">
-              <div className="percBar" style={{width: '100%'}}>
-                <div>Native</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <h3 id="programming" className="skillSectionTitle">Technologies</h3>
-        <div id="skillListProgramming" className="skillList">
-          <div className="skillListCategory">
-            <h4>Frontend</h4>
-            {['Next.js','React','TypeScript','JavaScript','Tailwind CSS','HTML','CSS'].map((item) => <div className="skillListItem" key={item}>{item}</div>)}
-          </div>
-          <div className="skillListCategory">
-            <h4>Backend</h4>
-            {['Node.js','Java','Java Spring Boot (Basic)','PL/SQL','Oracle DB','Oracle APEX','MySQL'].map((item) => <div className="skillListItem" key={item}>{item}</div>)}
-          </div>
-          <div className="skillListCategory">
-            <h4>Mobile</h4>
-            {['Expo','React Native','Flutter','Dart'].map((item) => <div className="skillListItem" key={item}>{item}</div>)}
-          </div>
-          <div className="skillListCategory">
-            <h4>Cloud (AWS)</h4>
-            {['Lambda','API Gateway','DynamoDB','Cognito','Amplify','S3','RDS','EC2','CloudWatch','Route 53','AWS CLI'].map((item) => <div className="skillListItem" key={item}>{item}</div>)}
-          </div>
+          ))}
         </div>
       </div>
-      <div id="readMore">
-        <hr />
-        <Link href="/skills">VIEW MORE</Link>
-        <hr />
+      <div className="mt-[50px] flex justify-center">
+        <hr className="w-[35%] tablet:w-1/5" />
+        <Link href="/skills" className="bg-accent px-[25px] py-[15px] text-center text-[24px] text-white hover:bg-primary">VIEW MORE</Link>
+        <hr className="w-[35%] tablet:w-1/5" />
       </div>
     </section>
   );
