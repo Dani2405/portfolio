@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'TheScientist';
+  src: url('../../public/fonts/TheScientist.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Default styles of plain elements, everything else is styled with Tailwind classes in the components */
+@layer base {
+  html, body {
+    width: 100%;
+    margin: 0;
+    color: theme('colors.body');
+    background: linear-gradient(30deg, theme('colors.secondary') 0%, theme('colors.accent') 100%);
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    background-color: theme('colors.secondary');
+    box-shadow: none;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  ::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  a {
+    color: theme('colors.body');
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  a svg:hover {
+    color: theme('colors.bright');
+  }
+
+  img {
+    pointer-events: none;
+  }
+
+  hr {
+    width: 50%;
+    margin: auto;
+    border: 1px solid theme('colors.accent');
+    border-radius: 5px;
+    height: 1px;
+    background: theme('colors.accent');
+  }
+
+  header, section {
+    height: 100vh;
+    scroll-snap-align: start;
+  }
+
+  header {
+    background: linear-gradient(45deg, theme('colors.secondary') 25%, theme('colors.accent') 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  header h2 {
+    color: theme('colors.muted');
+  }
+
+  section {
+    max-width: theme('maxWidth.content');
+    margin: 0 auto;
+    padding: 5% 7.5%;
+  }
+
+  section h3 {
+    font-size: 4.5em;
+    text-align: right;
+    letter-spacing: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1000px) and (orientation: landscape) {
+    section h3 {
+      font-size: 3em;
+    }
+  }
+
+  @media (max-width: 950px) {
+    section h3 {
+      font-size: 2.5em;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 580px) {
+    section h3 {
+      font-size: 2.25em;
+      letter-spacing: 5px;
+    }
+  }
+}
+
+/* The playground pages bring their own menu and footer */
+body:has(.playgroundFrame) > nav,
+body:has(.playgroundFrame) > footer {
+  display: none !important;
+}
